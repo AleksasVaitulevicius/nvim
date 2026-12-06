@@ -29,14 +29,24 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 		vim.hl.on_yank()
 	end,
 })
+
+local spell_languages = { "en_gb", "lt", "it" }
+local current_spell = 1
+
 vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
-	pattern = { "**/*.tex", "**/*.md", "**/*.html" },
+	pattern = { "**/*.txt", "**/*.tex", "**/*.md", "**/*.html" },
 	callback = function()
 		vim.opt_local.spell = true
-		vim.opt_local.spelllang = "en_gb"
-		-- vim.opt_local.spelllang = "lt"
+		vim.opt_local.spelllang = spell_languages[current_spell]
 	end,
 })
+
+vim.keymap.set("n", "<leader>sl", function()
+	current_spell = current_spell % #spell_languages + 1
+	vim.opt_local.spelllang = spell_languages[current_spell]
+	print("Spell language: " .. spell_languages[current_spell])
+	vim.opt_local.spell = true
+end, { desc = "Toggle spell language" })
 
 vim.keymap.set("n", "<leader>r", function()
 	local filetype = vim.bo.filetype
@@ -415,6 +425,8 @@ require("lazy").setup({
 				"stylua",
 				"black",
 				"isort",
+				"prettierd",
+				"prettier",
 			})
 			require("mason-tool-installer").setup({ ensure_installed = ensure_installed })
 
@@ -461,6 +473,7 @@ require("lazy").setup({
 			formatters_by_ft = {
 				lua = { "stylua" },
 				python = { "isort", "black" },
+				javascript = { "prettierd", "prettier", stop_after_first = true },
 			},
 		},
 	},
