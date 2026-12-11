@@ -238,6 +238,7 @@ require("lazy").setup({
 			vim.keymap.set("n", "<leader>dd", vim.diagnostic.open_float, { desc = "Open [D]iagnostics" })
 			vim.keymap.set("n", "<leader>sr", builtin.resume, { desc = "[S]earch [R]esume" })
 			vim.keymap.set("n", "<leader>s.", builtin.oldfiles, { desc = '[S]earch Recent Files ("." for repeat)' })
+			vim.keymap.set("n", "<leader>sl", require("lang_select").spelllang, { desc = "Select spell language" })
 			vim.keymap.set("n", "<leader><leader>", builtin.buffers, { desc = "[ ] Find existing buffers" })
 
 			vim.keymap.set("n", "<leader>/", function()
@@ -599,4 +600,3 @@ require("luasnip").config.set_config({
 	store_selection_keys = "<Tab>",
 })
 require("luasnip.loaders.from_lua").load({ paths = "~/.config/nvim/LuaSnip/" })
-vim.keymap.set("n", "<leader>sl", require("lang_select").spelllang, { desc = "Select spell language" })
