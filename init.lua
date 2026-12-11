@@ -22,6 +22,7 @@ vim.opt.foldlevel = 100
 vim.wo.relativenumber = true
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
+
 vim.api.nvim_create_autocmd("TextYankPost", {
 	desc = "Highlight when yanking (copying) text",
 	group = vim.api.nvim_create_augroup("kickstart-highlight-yank", { clear = true }),
@@ -30,23 +31,13 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 	end,
 })
 
-local spell_languages = { "en_gb", "lt", "it" }
-local current_spell = 1
-
 vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
 	pattern = { "**/*.txt", "**/*.tex", "**/*.md", "**/*.html" },
 	callback = function()
 		vim.opt_local.spell = true
-		vim.opt_local.spelllang = spell_languages[current_spell]
+		vim.opt_local.spelllang = "en_gb"
 	end,
 })
-
-vim.keymap.set("n", "<leader>sl", function()
-	current_spell = current_spell % #spell_languages + 1
-	vim.opt_local.spelllang = spell_languages[current_spell]
-	print("Spell language: " .. spell_languages[current_spell])
-	vim.opt_local.spell = true
-end, { desc = "Toggle spell language" })
 
 vim.keymap.set("n", "<leader>r", function()
 	local filetype = vim.bo.filetype
@@ -608,3 +599,4 @@ require("luasnip").config.set_config({
 	store_selection_keys = "<Tab>",
 })
 require("luasnip.loaders.from_lua").load({ paths = "~/.config/nvim/LuaSnip/" })
+vim.keymap.set("n", "<leader>sl", require("lang_select").spelllang, { desc = "Select spell language" })
